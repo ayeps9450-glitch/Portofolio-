@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  
+  <style>
+    /* --- BAGIAN CSS (Tampilan & Layout) --- */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #2c3e50;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .kalkulator {
+      background-color: #34495e;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      width: 320px; /* Ukuran kotak kalkulator */
+    }
+
+    /* Layar kalkulator */
+    #layar {
+      width: 100%;
+      height: 70px;
+      background-color: #ecf0f1;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 32px;
+      text-align: right;
+      padding: 10px 15px;
+      box-sizing: border-box;
+      color: #2c3e50;
+      font-weight: bold;
+    }
+
+    /* Grid 4 kolom yang rapi */
+    .tombol-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 kolom sama besar */
+      gap: 10px; /* Jarak antar tombol */
+    }
+
+    /* Desain dasar tombol */
+    button {
+      padding: 20px 0;
+      font-size: 22px;
+      border: none;
+      border-radius: 8px;
+      background-color: #95a5a6;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+
+    button:active {
+      background-color: #7f8c8d;
+      transform: scale(0.95);
+    }
+
+    /* Warna khusus untuk tombol operator (+, -, x, /) */
+    .operator {
+      background-color: #e67e22;
+    }
+    .operator:active { background-color: #d35400; }
+
+    /* Warna khusus untuk tombol sama dengan (=) */
+    .sama-dengan {
+      background-color: #27ae60;
+    }
+    .sama-dengan:active { background-color: #2ecc71; }
+
+    /* Warna khusus untuk tombol hapus (C) */
+    .hapus {
+      background-color: #e74c3c;
+    }
+    .hapus:active { background-color: #c0392b; }
+    
+    /* Membuat tombol 0 menjadi lebar (mengambil 2 kolom) */
+    .nol {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- --- BAGIAN HTML (Struktur) --- -->
+  <div class="kalkulator">
+    <!-- Layar tempat angka muncul -->
+    <input type="text" id="layar" readonly placeholder="0">
+    
+    <div class="tombol-grid">
+      <!-- Baris 1 -->
+      <button class="hapus" onclick="hapusLayar()">C</button>
+      <button onclick="hapusSatu()">⌫</button> <!-- Tombol Backspace -->
+      <button onclick="masukkanAngka('%')" class="operator">%</button>
+      <button onclick="masukkanAngka('/')" class="operator">/</button>
+      
+      <!-- Baris 2 -->
+      <button onclick="masukkanAngka('7')">7</button>
+      <button onclick="masukkanAngka('8')">8</button>
+      <button onclick="masukkanAngka('9')">9</button>
+      <button onclick="masukkanAngka('*')" class="operator">x</button>
+
+      <!-- Baris 3 -->
+      <button onclick="masukkanAngka('4')">4</button>
+      <button onclick="masukkanAngka('5')">5</button>
+      <button onclick="masukkanAngka('6')">6</button>
+      <button onclick="masukkanAngka('-')" class="operator">-</button>
+
+      <!-- Baris 4 -->
+      <button onclick="masukkanAngka('1')">1</button>
+      <button onclick="masukkanAngka('2')">2</button>
+      <button onclick="masukkanAngka('3')">3</button>
+      <button onclick="masukkanAngka('+')" class="operator">+</button>
+
+      <!-- Baris 5 -->
+      <!-- Tombol 0 mengambil 2 kolom, tombol titik 1 kolom, tombol = 1 kolom -->
+      <button onclick="masukkanAngka('0')" class="nol">0</button>
+      <button onclick="masukkanAngka('.')">.</button>
+      <button onclick="hitungHasil()" class="sama-dengan">=</button>
+    </div>
+  </div>
+
+  <!-- --- BAGIAN JAVASCRIPT (Logika) --- -->
+  <script>
+    const layar = document.getElementById('layar');
+
+    // Menambahkan angka/operator ke layar
+    function masukkanAngka(nilai) {
+      // Mencegah user mengetik operator dua kali berturut-turut
+      const operatorTerakhir = ['+', '-', '*', '/', '%'];
+      const karakterTerakhir = layar.value.slice(-1);
+      
+      if (operatorTerakhir.includes(nilai) && operatorTerakhir.includes(karakterTerakhir)) {
+        return; // Hentikan fungsi jika user klik operator berkali-kali
+      }
+      
+      layar.value += nilai;
+    }
+
+    // Menghapus semua isi layar (Tombol C)
+    function hapusLayar() {
+      layar.value = '';
+    }
+
+    // Menghapus satu karakter terakhir (Tombol Backspace ⌫)
+    function hapusSatu() {
+      layar.value = layar.value.slice(0, -1);
+    }
+
+    // Menghitung hasil (Tombol =)
+    function hitungHasil() {
+      try {
+        if (layar.value === '') return; 
+        
+        // Hitung ekspresi matematika
+        layar.value = eval(layar.value);
+      } catch (error) {
+        layar.value = 'Error';
+        setTimeout(hapusLayar, 1500); 
+      }
+    }
+  </script>
+
+</body>
+</html>

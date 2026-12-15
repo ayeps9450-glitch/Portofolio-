@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Ayep Saepuloh</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* VARIABEL WARNA TEMA */
+    :root {
+      --bg-latar: #f4f7f6;
+      --teks-latar: #2c3e50;
+    }
+    body.mode-gelap {
+      --bg-latar: #121212;
+      --teks-latar: #e0e0e0;
+    }
+    body.mode-senja {
+      --bg-latar: #2d1e2f;
+      --teks-latar: #ffecd2;
+      background: linear-gradient(to bottom, #4a2c2a, #a44a3f, #d98c5b, #c26d4a);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-latar);
+      color: var(--teks-latar);
+      min-height: 100vh;
+      padding: 20px;
+      padding-top: 80px;
+      transition: background 0.8s ease;
+    }
+
+    /* TOMBOL TEMA DI KANAN ATAS */
+    .tombol-tema {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      background: linear-gradient(135deg, #8e44ad, #d500f9);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .tombol-tema:active {
+      transform: scale(0.9);
+    }
+
+    /* FOTO PROFIL */
+    .foto-profil {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%; /* bulat, ganti 0 kalau mau kotak */
+      object-fit: cover;
+      border: 4px solid #d500f9;
+      box-shadow: 0 0 20px rgba(213, 0, 249, 0.6);
+      margin-bottom: 20px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .header {
+      text-align: center;
+      padding: 20px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .header p {
+      color: #d1b3ff;
+      font-size: 16px;
+    }
+
+    /* JUDUL BAGIAN */
+    .judul-bagian {
+      text-align: center;
+      font-size: 22px;
+      color: #ffffff;
+      margin: 30px 0 20px;
+    }
+
+    /* GRID PROYEK */
+    .grid-proyek {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Di layar lebar jadi 2 kolom */
+    @media (min-width: 768px) {
+      .grid-proyek {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kartu-proyek {
+      background: linear-gradient(135deg, #2d1b4e, #4a1c6b);
+      border: 1px solid #8e44ad;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kartu-proyek h3 {
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .kartu-proyek p {
+      font-size: 16px;
+      color: #d1b3ff;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .tombol-proyek {
+      display: inline-block;
+      background: linear-gradient(135deg, #8e44ad, #d500f9);
+      color: white;
+      text-decoration: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      align-self: center;
+      width: fit-content;
+    }
+
+    /* KONTAK */
+    .kontak {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+    }
+    .kontak a {
+      display: inline-block;
+      margin: 5px;
+      color: #d1b3ff;
+      text-decoration: none;
+      font-weight: bold;
+      border-bottom: 1px dashed #d1b3ff;
+    }
+    .kontak a:active {
+      color: #ffffff;
+    }
+    /* Warna teks khusus saat mode terang (default) */
+body:not(.mode-gelap):not(.mode-senja) .header h1,
+body:not(.mode-gelap):not(.mode-senja) .judul-bagian {
+  color: #2d1b4e; /* ungu gelap */
+}
+
+body:not(.mode-gelap):not(.mode-senja) .header p {
+  color: #4a1c6b;
+}
+
+body:not(.mode-gelap):not(.mode-senja) .kontak p {
+  color: #2d1b4e;
+}
+
+body:not(.mode-gelap):not(.mode-senja) .kontak a {
+  color: #8e44ad;
+  border-bottom-color: #8e44ad;
+      }
+  </style>
+</head>
+<body>
+
+  <button class="tombol-tema" id="tombolTema" onclick="gantiTema()">
+    🌞 Mode Terang
+  </button>
+
+  <div class="header">
+    <img src="https://files.catbox.moe/peq5c6.jpg" alt="Foto Profil" class="foto-profil">
+    <h1>Ayep Saepuloh</h1>
+    <p><i>Web Developer Pemula</i></p>
+  </div>
+
+  <h2 class="judul-bagian">Proyek Saya</h2>
+  <div class="grid-proyek">
+    <div class="kartu-proyek">
+      <h3>Kalkulator Sederhana</h3>
+      <p>Kalkulator berbasis HTML, CSS, dan JavaScript untuk operasi hitung dasar.</p>
+      <a href="kalkulator.html" class="tombol-proyek">Lihat Proyek</a>
+    </div>
+
+    <div class="kartu-proyek">
+      <h3>Game Pukul Tikus</h3>
+      <p>Game Whack-a-Mole sederhana yang menguji kecepatan reaksi.</p>
+      <a href="pukul tikus.html" class="tombol-proyek">Lihat Proyek</a>
+    </div>
+  </div>
+
+  <div class="kontak">
+    <p>Hubungi saya:</p>
+    <a href="https://wa.me/6285712798423">WhatsApp</a>
+    <a href="https://instagram.com/ayepsplh_" target="_blank">Instagram</a>
+  </div>
+
+  <script>
+    const daftarMode = ["mode-terang", "mode-gelap", "mode-senja"];
+    let indeksSekarang = 0;
+    const tombol = document.getElementById("tombolTema");
+    const badanWebsite = document.body;
+
+    function gantiTema() {
+      badanWebsite.classList.remove(daftarMode[0], daftarMode[1], daftarMode[2]);
+      indeksSekarang++;
+      if (indeksSekarang >= daftarMode.length) {
+        indeksSekarang = 0;
+      }
+      const modeBaru = daftarMode[indeksSekarang];
+      badanWebsite.classList.add(modeBaru);
+      if (modeBaru === "mode-terang") {
+        tombol.innerText = "🌞 Mode Terang";
+      } else if (modeBaru === "mode-gelap") {
+        tombol.innerText = "🌙 Mode Gelap";
+      } else if (modeBaru === "mode-senja") {
+        tombol.innerText = "🌅 Mode Senja";
+      }
+    }
+  </script>
+
+</body>
+</html>

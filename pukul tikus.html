@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Pukul Tikus</title>
+  <style>
+    /* --- BAGIAN CSS (Desain) --- */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #2b2b2b;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      user-select: none; /* Mencegah teks terblokir saat diklik cepat */
+    }
+
+    h1 { margin-bottom: 5px; color: #f1c40f; }
+    
+    #skor {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #2ecc71;
+    }
+
+    /* Papan permainan 3x3 */
+    .papan {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 kolom */
+      gap: 15px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    /* Lubang tempat tikus muncul */
+    .lubang {
+      width: 100%;
+      padding-top: 100%; /* Membuat bentuk persegi */
+      background-color: #444;
+      border-radius: 50%; /* Membuat lubang jadi bulat */
+      position: relative;
+      cursor: pointer;
+      box-shadow: inset 0 10px 10px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+
+    /* Gambar Tikus */
+    .tikus {
+      position: absolute;
+      bottom: -100%; /* Posisi awal tersembunyi di bawah */
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #d35400; /* Warna dasar tikus */
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      transition: bottom 0.2s ease-in-out; /* Animasi naik turun */
+    }
+
+    /* Class ini ditambahkan lewat JS saat tikus muncul */
+    .tikus.muncul {
+      bottom: 0;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 18px;
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:active { background-color: #c0392b; }
+  </style>
+</head>
+<body>
+
+  <!-- --- BAGIAN HTML (Struktur) --- -->
+  <h1>🔨 Pukul Tikus!</h1>
+  <div id="skor">Skor: 0</div>
+  <div id="waktu">Waktu: 30 detik</div>
+
+  <div class="papan" id="papan">
+    <!-- 9 Lubang akan dibuat otomatis oleh JavaScript -->
+  </div>
+
+  <button id="tombolMulai" onclick="mulaiGame()">Mulai Main!</button>
+
+  <!-- --- BAGIAN JAVASCRIPT (Logika) --- -->
+  <script>
+    const papan = document.getElementById('papan');
+    const elemenSkor = document.getElementById('skor');
+    const elemenWaktu = document.getElementById('waktu');
+    const tombolMulai = document.getElementById('tombolMulai');
+    
+    let skor = 0;
+    let waktuTersisa = 30;
+    let timerWaktu;
+    let timerTikus;
+    let lubangAktif = null;
+
+    // 1. Membuat 9 lubang secara otomatis saat halaman dimuat
+    for (let i = 0; i < 9; i++) {
+      const lubang = document.createElement('div');
+      lubang.classList.add('lubang');
+      
+      const tikus = document.createElement('div');
+      tikus.classList.add('tikus');
+      tikus.innerText = '🐭'; // Emoji tikus
+      
+      // Logika saat tikus dipukul
+      tikus.addEventListener('click', function() {
+        if (!tikus.classList.contains('muncul')) return; // Abaikan jika tikus tidak muncul
+        
+        skor++;
+        elemenSkor.innerText = 'Skor: ' + skor;
+        tikus.classList.remove('muncul'); // Sembunyikan tikus setelah dipukul
+        
+        // Mainkan suara "puk" kecil menggunakan getaran HP (jika didukung)
+        if (navigator.vibrate) navigator.vibrate(50);
+      });
+
+      lubang.appendChild(tikus);
+      papan.appendChild(lubang);
+    }
+
+    // 2. Fungsi untuk memunculkan tikus secara acak
+    function munculkanTikus() {
+      // Sembunyikan tikus yang sedang muncul sebelumnya
+      if (lubangAktif) {
+        lubangAktif.querySelector('.tikus').classList.remove('muncul');
+      }
+
+      // Pilih satu dari 9 lubang secara acak
+      const semuaLubang = document.querySelectorAll('.lubang');
+      const indexAcak = Math.floor(Math.random() * semuaLubang.length);
+      const lubangTerpilih = semuaLubang[indexAcak];
+      
+      const tikusTerpilih = lubangTerpilih.querySelector('.tikus');
+      tikusTerpilih.classList.add('muncul');
+      lubangAktif = lubangTerpilih;
+    }
+
+    // 3. Fungsi untuk memulai game
+    function mulaiGame() {
+      // Reset variabel
+      skor = 0;
+      waktuTersisa = 30;
+      elemenSkor.innerText = 'Skor: 0';
+      elemenWaktu.innerText = 'Waktu: 30 detik';
+      tombolMulai.style.display = 'none'; // Sembunyikan tombol mulai
+      
+      if (lubangAktif) {
+        lubangAktif.querySelector('.tikus').classList.remove('muncul');
+        lubangAktif = null;
+      }
+
+      // Munculkan tikus pertama kali
+      munculkanTikus();
+
+      // Timer untuk memunculkan tikus baru setiap 800 milidetik
+      timerTikus = setInterval(munculkanTikus, 800);
+
+      // Timer hitung mundur waktu
+      timerWaktu = setInterval(() => {
+        waktuTersisa--;
+        elemenWaktu.innerText = 'Waktu: ' + waktuTersisa + ' detik';
+
+        // Jika waktu habis
+        if (waktuTersisa <= 0) {
+          clearInterval(timerTikus);
+          clearInterval(timerWaktu);
+          
+          if (lubangAktif) lubangAktif.querySelector('.tikus').classList.remove('muncul');
+          
+          elemenWaktu.innerText = 'Waktu Habis!';
+          elemenSkor.innerText = 'Skor Akhir: ' + skor;
+          
+          tombolMulai.style.display = 'inline-block'; // Munculkan tombol mulai lagi
+          tombolMulai.innerText = 'Main Lagi!';
+        }
+      }, 1000); // Dijalankan setiap 1000 milidetik (1 detik)
+    }
+  </script>
+
+</body>
+</html>

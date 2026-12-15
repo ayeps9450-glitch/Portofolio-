@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu Nama Saya</title>
+  
+  <style>
+
+    
+    
+    /* Latar belakang halaman */
+    body {
+      background-color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex; /* Membuat konten ke tengah */
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding-top: 60px; 
+      box-sizing: border-box;
+    }
+
+    
+
+    @keyframes melayang {
+      0% {
+        transform: translateY(0px);
+        box-shadow: 0 10px 20px rgba(142, 68, 173, 0.4); 
+      }
+      50% {
+        transform: translateY(-15px); 
+        box-shadow: 0 25px 40px rgba(142, 68, 173, 0.8), 0 0 30px rgba(213, 0, 249, 0.5); 
+      }
+      100% {
+        transform: translateY(0px);
+        box-shadow: 0 10px 20px rgba(142, 68, 173, 0.4);
+      }
+    }
+
+    /* Kotak Kartu Nama */
+    .kartu {
+      background-color: white;
+      width: 300px;
+      padding: 30px 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Efek bayangan */
+      color: #e6d5ff;
+      animation: melayang 4s ease-in-out infinite;
+    }
+
+    /* Foto Profil */
+    .foto-profil {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%; /* Membuat foto jadi bulat */
+      object-fit: cover; /* Agar foto tidak gepeng */
+      border: 4px solid #3498db; /* Bingkai biru */
+      margin-bottom: 15px;
+    }
+
+    /* Nama */
+    h1 {
+      margin: 0;
+      color: #2c3e50;
+      font-size: 24px;
+    }
+
+    /* Profesi/Minat */
+    .profesi {
+      color: #7f8c8d;
+      font-size: 18px;
+      margin-top: 5px;
+      margin-bottom: 20px;
+    }
+
+    /* Deskripsi Singkat */
+    .deskripsi {
+      font-size: 16px;
+      color: #34495e;
+      line-height: 1.5;
+      margin-bottom: 25px;
+      }
+
+    .tombol-kontak {
+      display: inline-block;
+      background: linear-gradient(135deg, #8e44ad, #d500f9);
+      color: white;
+      text-decoration: none; 
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      }
+  </style>
+</head>
+<body>
+
+  
+  <!-- --- HTML: Isi Kartu Nama --- -->
+  <div class="kartu">
+    
+    <!-- Ganti link src dengan foto Anda sendiri (bisa pakai link dari internet) -->
+    <img src="https://i.imgur.com/TylWH6S.png="Foto Profil" class="foto-profil">
+    
+    <h1>Ayep Saepuloh</h1>
+    <div class="profesi">Web Developer Pemula</div>
+    
+    <p class="deskripsi">
+      Halo! Saya Sedang Mencoba Membuat Kartu Nama Sendiri
+      Menggunakan Acode
+    </p>
+    
+    <a href="portofolio.html" class="tombol-kontak">Kunjungi Web</a>
+  </div>
+
+  
+
+</body>
+</html>
